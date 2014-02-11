@@ -1,6 +1,6 @@
 Name:           gnome-settings-daemon
 Version:        3.8.6.1
-Release:        2%{?dist}
+Release:        8%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 Group:          System Environment/Daemons
@@ -18,6 +18,9 @@ Patch2:         smartcard-support.patch
 Patch3:         0001-media-keys-Merge-power_action_-functions.patch
 Patch4:         0002-media-keys-Make-the-shutdown-action-not-be-interacti.patch
 Patch5:         0003-media-keys-Allow-the-power-key-in-more-places.patch
+Patch6:         translations.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1047921
+Patch7:         0001-keyboard-Apply-num-lock-to-newly-connected-keyboards.patch
 
 Requires: control-center-filesystem
 Requires: colord
@@ -88,6 +91,8 @@ The %{name}-updates package contains the updates plugin for %{name}
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p2 -b .translations
+%patch7 -p1
 
 autoreconf -i -f
 
@@ -264,6 +269,28 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.updates.gschema.xml
 
 %changelog
+* Tue Feb 11 2014 Ray Strode <rstrode@redhat.com> 3.8.6.1-8
+- Be more lenient of wonky smartcard hardware/drivers
+Resolves: #1061785
+
+* Mon Feb 03 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6.1-7
+- Really apply patch from 3.8.6.1-6
+Resolves: #1047921
+
+* Fri Jan 31 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6.1-6
+- Apply num-lock to newly connected keyboards
+Resolves: #1047921
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.6.1-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.6.1-4
+- Mass rebuild 2013-12-27
+
+* Thu Dec 12 2013 Matthias Clasen <mclasen@redhat.com> 3.8.6.1-3
+- Update translations
+Resolves: #1030348
+
 * Fri Nov 08 2013 Bastien Nocera <bnocera@redhat.com> 3.8.6.1-2
 - Make the power button work in gdm
 Resolves: #980692

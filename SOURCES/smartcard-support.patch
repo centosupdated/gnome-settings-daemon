@@ -1,7 +1,7 @@
 From 92b5f8d3ca7b83fa5f10c16b8e876cfde23e4377 Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Tue, 28 May 2013 09:20:57 -0400
-Subject: [PATCH 1/9] smartcard: drop old implementation
+Subject: [PATCH 1/11] smartcard: drop old implementation
 
 It's going to be substantially rewritten, so drop the old
 code to avoid a confusing diff when the new stuff lands.
@@ -2816,7 +2816,7 @@ index b57d908..0000000
 From f2afbc595d58cd54a586a1145879051161adb10c Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Tue, 28 May 2013 09:22:39 -0400
-Subject: [PATCH 2/9] smartcard: add back smartcard support
+Subject: [PATCH 2/11] smartcard: add back smartcard support
 
 This commit lands a rewrite of the smartcard plugin.  It makes use
 of the DBus ObjectManager interface to export tokens over the bus,
@@ -5263,7 +5263,7 @@ index 0000000..b5ee3d5
 From 7ad29294bcc95806b36bee3639c51901f44f8fc8 Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Sat, 27 Jul 2013 10:35:55 -0400
-Subject: [PATCH 3/9] Revert "build: Disable smartcard plugin for now"
+Subject: [PATCH 3/11] Revert "build: Disable smartcard plugin for now"
 
 This reverts commit e2998b46a9d5eaa9ec2812867efac1eff8b3937f.
 
@@ -5352,7 +5352,7 @@ index d7a9ead..c8a35f0 100644
 From 667d9edf568556d9e840245ceed1a3723e8d352c Mon Sep 17 00:00:00 2001
 From: Colin Walters <walters@verbum.org>
 Date: Sat, 27 Jul 2013 13:46:29 -0400
-Subject: [PATCH 4/9] build: Fix smartcard plugin with srcdir != builddir
+Subject: [PATCH 4/11] build: Fix smartcard plugin with srcdir != builddir
 
 ---
  plugins/smartcard/Makefile.am | 2 +-
@@ -5420,7 +5420,7 @@ index 2d27d1c..3ba5abd 100644
 From bbf3aa7fbc268fff449d4cf0c2f3ee7f9bf791c0 Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Sun, 28 Jul 2013 23:54:59 -0400
-Subject: [PATCH 5/9] smartcard: fix driver activation notification
+Subject: [PATCH 5/11] smartcard: fix driver activation notification
 
 g-s-d fails to notice when it's finished loading all
 the smartcard drivers. This is because the code was
@@ -5673,7 +5673,7 @@ index 05f77f8..14c2f71 100644
 From 94f03e52bd1863d16e1df9a4a5634235f7532dff Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Sun, 28 Jul 2013 22:19:18 -0400
-Subject: [PATCH 6/9] smartcard: add screensaver proxy
+Subject: [PATCH 6/11] smartcard: add screensaver proxy
 
 We're going to need to be able to lock the screen in some
 cases when a user removes their smartcard.
@@ -5854,7 +5854,7 @@ index 0000000..7a6cf86
 From 6ac958091b6f2742bcc504f29b716028fe0cb37b Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Sun, 28 Jul 2013 22:19:18 -0400
-Subject: [PATCH 7/9] smartcard: add session manager proxy
+Subject: [PATCH 7/11] smartcard: add session manager proxy
 
 We're going to need to be able to log the user out in some
 cases when they remove their smartcard.
@@ -6454,7 +6454,7 @@ index 0000000..eb69180
 From 69d86f2acb2a5cd632fc2c6b4e6beff431e06846 Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Mon, 29 Jul 2013 00:02:04 -0400
-Subject: [PATCH 8/9] smartcard: support old card removal actions
+Subject: [PATCH 8/11] smartcard: support old card removal actions
 
 The old smartcard plugin supported a feature where the screen
 would lock or the session would get logged out if a user
@@ -7042,7 +7042,7 @@ index 40350d0..cc20f4c 100644
 From 73526df53a92aa2829e7043f7dec0e51cf7b0dee Mon Sep 17 00:00:00 2001
 From: Ray Strode <rstrode@redhat.com>
 Date: Thu, 22 Aug 2013 17:52:35 -0400
-Subject: [PATCH 9/9] smartcard: ignore softtoken
+Subject: [PATCH 9/11] smartcard: ignore softtoken
 
 For some reason that I haven't fully fleshed out, sometimes
 the soft token gets into the "will load list" and then havoc
@@ -7123,6 +7123,312 @@ index 4ac31ae..eb22cb2 100644
  
          driver_activated = activate_all_drivers_async_finish (self, result, &error);
  
+-- 
+1.8.3.1
+
+From 3f3914ef025aecb85cd737746c5629b656d7d21c Mon Sep 17 00:00:00 2001
+From: Ray Strode <rstrode@redhat.com>
+Date: Mon, 10 Feb 2014 12:33:21 -0500
+Subject: [PATCH 10/11] smartcard: detect explicit cancelation explicitly
+
+If the the smartcard function has been cancelled (because,
+say, g-s-d is shutting down), handle that case explicitly,
+so the right error message is propagated.
+
+https://bugzilla.gnome.org/show_bug.cgi?id=724122
+---
+ plugins/smartcard/gsd-smartcard-manager.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/plugins/smartcard/gsd-smartcard-manager.c b/plugins/smartcard/gsd-smartcard-manager.c
+index eb22cb2..a6eb144 100644
+--- a/plugins/smartcard/gsd-smartcard-manager.c
++++ b/plugins/smartcard/gsd-smartcard-manager.c
+@@ -157,60 +157,65 @@ typedef struct
+ } WatchSmartcardsOperation;
+ 
+ static void
+ on_watch_cancelled (GCancellable             *cancellable,
+                     WatchSmartcardsOperation *operation)
+ {
+         SECMOD_CancelWait (operation->driver);
+ }
+ 
+ static gboolean
+ watch_one_event_from_driver (GsdSmartcardManager       *self,
+                              WatchSmartcardsOperation  *operation,
+                              GCancellable              *cancellable,
+                              GError                   **error)
+ {
+         GsdSmartcardManagerPrivate *priv = self->priv;
+         PK11SlotInfo *card, *old_card;
+         CK_SLOT_ID slot_id;
+         gulong handler_id;
+         int old_slot_series = -1, slot_series;
+ 
+         handler_id = g_cancellable_connect (cancellable,
+                                             G_CALLBACK (on_watch_cancelled),
+                                             operation,
+                                             NULL);
+ 
+         card = SECMOD_WaitForAnyTokenEvent (operation->driver, 0, PR_SecondsToInterval (1));
+ 
+         g_cancellable_disconnect (cancellable, handler_id);
+ 
++        if (g_cancellable_is_cancelled (cancellable)) {
++                g_warning ("smartcard event function cancelled");
++                return FALSE;
++        }
++
+         if (card == NULL) {
+                 int error_code;
+ 
+                 error_code = PORT_GetError ();
+ 
+                 g_warning ("smartcard event function failed.");
+ 
+                 g_set_error (error,
+                              GSD_SMARTCARD_MANAGER_ERROR,
+                              GSD_SMARTCARD_MANAGER_ERROR_WITH_NSS,
+                              "encountered unexpected error while "
+                              "waiting for smartcard events (error %d)",
+                              error_code);
+                 return FALSE;
+         }
+ 
+         slot_id = PK11_GetSlotID (card);
+         slot_series = PK11_GetSlotSeries (card);
+ 
+         old_card = g_hash_table_lookup (operation->smartcards, GINT_TO_POINTER ((int) slot_id));
+ 
+         /* If there is a different card in the slot now than
+          * there was before, then we need to emit a removed signal
+          * for the old card
+          */
+         if (old_card != NULL) {
+                 old_slot_series = PK11_GetSlotSeries (old_card);
+ 
+                 if (old_slot_series != slot_series) {
+                         /* Card registered with slot previously is
+@@ -240,60 +245,64 @@ watch_one_event_from_driver (GsdSmartcardManager       *self,
+                 g_debug ("Detected slot %d is empty in reader", (int) slot_id);
+         } else {
+                 g_debug ("Detected smartcard removal event in slot %d", (int) slot_id);
+ 
+                 /* If the just removed smartcard is known to us then
+                  * we need to update its exported state to reflect the
+                  * removal
+                  */
+                 if (old_slot_series == slot_series)
+                         gsd_smartcard_service_sync_token (priv->service, card, cancellable);
+         }
+ 
+         PK11_FreeSlot (card);
+ 
+         return TRUE;
+ }
+ 
+ static void
+ watch_smartcards_from_driver (GTask                    *task,
+                               GsdSmartcardManager      *self,
+                               WatchSmartcardsOperation *operation,
+                               GCancellable             *cancellable)
+ {
+         g_debug ("watching for smartcard events");
+         while (!g_cancellable_is_cancelled (cancellable)) {
+                 gboolean watch_succeeded;
+                 GError *error = NULL;
+ 
+                 watch_succeeded = watch_one_event_from_driver (self, operation, cancellable, &error);
+ 
++                if (g_task_return_error_if_cancelled (task)) {
++                        break;
++                }
++
+                 if (!watch_succeeded) {
+                         g_task_return_error (task, error);
+                         break;
+                 }
+         }
+ }
+ 
+ static void
+ destroy_watch_smartcards_operation (WatchSmartcardsOperation *operation)
+ {
+         SECMOD_DestroyModule (operation->driver);
+         g_hash_table_unref (operation->smartcards);
+         g_free (operation);
+ }
+ 
+ static void
+ on_smartcards_watch_task_destroyed (GsdSmartcardManager *self,
+                                     GTask               *freed_task)
+ {
+         GsdSmartcardManagerPrivate *priv = self->priv;
+ 
+         G_LOCK (gsd_smartcards_watch_tasks);
+         priv->smartcards_watch_tasks = g_list_remove (priv->smartcards_watch_tasks,
+                                                       freed_task);
+         G_UNLOCK (gsd_smartcards_watch_tasks);
+ }
+ 
+ static void
+ watch_smartcards_from_driver_async (GsdSmartcardManager *self,
+                                     SECMODModule        *driver,
+-- 
+1.8.3.1
+
+
+From a36d72a776767b401a29dd8b10c17f365643d9e6 Mon Sep 17 00:00:00 2001
+From: Ray Strode <rstrode@redhat.com>
+Date: Tue, 11 Feb 2014 10:11:51 -0500
+Subject: [PATCH 11/11] smartcard: filter out spurious errors
+
+Some PKCS11 modules send spurious errors when the card is first
+powered on.  This commit works around that problem by adding
+retries.
+
+This brings us back to status quo with the old smartcard plugin.
+
+https://bugzilla.gnome.org/show_bug.cgi?id=724122
+---
+ plugins/smartcard/gsd-smartcard-manager.c | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/plugins/smartcard/gsd-smartcard-manager.c b/plugins/smartcard/gsd-smartcard-manager.c
+index a6eb144..3fc4823 100644
+--- a/plugins/smartcard/gsd-smartcard-manager.c
++++ b/plugins/smartcard/gsd-smartcard-manager.c
+@@ -127,110 +127,121 @@ load_nss (GsdSmartcardManager *self)
+                                  error_message);
+                 }
+                 priv->nss_is_loaded = FALSE;
+                 return;
+ 
+         }
+ 
+         g_debug ("NSS database '%s' loaded", GSD_SMARTCARD_MANAGER_NSS_DB);
+         priv->nss_is_loaded = TRUE;
+ }
+ 
+ static void
+ unload_nss (GsdSmartcardManager *self)
+ {
+         g_debug ("attempting to unload NSS security system with database '%s'",
+                  GSD_SMARTCARD_MANAGER_NSS_DB);
+ 
+         if (self->priv->nss_is_loaded) {
+                 NSS_Shutdown ();
+                 self->priv->nss_is_loaded = FALSE;
+                 g_debug ("NSS database '%s' unloaded", GSD_SMARTCARD_MANAGER_NSS_DB);
+         } else {
+                 g_debug ("NSS database '%s' already not loaded", GSD_SMARTCARD_MANAGER_NSS_DB);
+         }
+ }
+ 
+ typedef struct
+ {
+         SECMODModule *driver;
+         GHashTable *smartcards;
++        int number_of_consecutive_errors;
+ } WatchSmartcardsOperation;
+ 
+ static void
+ on_watch_cancelled (GCancellable             *cancellable,
+                     WatchSmartcardsOperation *operation)
+ {
+         SECMOD_CancelWait (operation->driver);
+ }
+ 
+ static gboolean
+ watch_one_event_from_driver (GsdSmartcardManager       *self,
+                              WatchSmartcardsOperation  *operation,
+                              GCancellable              *cancellable,
+                              GError                   **error)
+ {
+         GsdSmartcardManagerPrivate *priv = self->priv;
+         PK11SlotInfo *card, *old_card;
+         CK_SLOT_ID slot_id;
+         gulong handler_id;
+         int old_slot_series = -1, slot_series;
+ 
+         handler_id = g_cancellable_connect (cancellable,
+                                             G_CALLBACK (on_watch_cancelled),
+                                             operation,
+                                             NULL);
+ 
+         card = SECMOD_WaitForAnyTokenEvent (operation->driver, 0, PR_SecondsToInterval (1));
+ 
+         g_cancellable_disconnect (cancellable, handler_id);
+ 
+         if (g_cancellable_is_cancelled (cancellable)) {
+                 g_warning ("smartcard event function cancelled");
+                 return FALSE;
+         }
+ 
+         if (card == NULL) {
+                 int error_code;
+ 
+                 error_code = PORT_GetError ();
+ 
+-                g_warning ("smartcard event function failed.");
++                operation->number_of_consecutive_errors++;
++                if (operation->number_of_consecutive_errors > 10) {
++                     g_warning ("Got %d consecutive smartcard errors, so giving up.",
++                                operation->number_of_consecutive_errors);
++
++                     g_set_error (error,
++                                  GSD_SMARTCARD_MANAGER_ERROR,
++                                  GSD_SMARTCARD_MANAGER_ERROR_WITH_NSS,
++                                  "encountered unexpected error while "
++                                  "waiting for smartcard events (error %x)",
++                                  error_code);
++                     return FALSE;
++                }
+ 
+-                g_set_error (error,
+-                             GSD_SMARTCARD_MANAGER_ERROR,
+-                             GSD_SMARTCARD_MANAGER_ERROR_WITH_NSS,
+-                             "encountered unexpected error while "
+-                             "waiting for smartcard events (error %d)",
+-                             error_code);
+-                return FALSE;
++                g_warning ("Got potentially spurious smartcard event error: %x.", error_code);
++
++                g_usleep (0.5 * G_USEC_PER_SEC);
++                return TRUE;
+         }
++        operation->number_of_consecutive_errors = 0;
+ 
+         slot_id = PK11_GetSlotID (card);
+         slot_series = PK11_GetSlotSeries (card);
+ 
+         old_card = g_hash_table_lookup (operation->smartcards, GINT_TO_POINTER ((int) slot_id));
+ 
+         /* If there is a different card in the slot now than
+          * there was before, then we need to emit a removed signal
+          * for the old card
+          */
+         if (old_card != NULL) {
+                 old_slot_series = PK11_GetSlotSeries (old_card);
+ 
+                 if (old_slot_series != slot_series) {
+                         /* Card registered with slot previously is
+                          * different than this card, so update its
+                          * exported state to track the implicit missed
+                          * removal
+                          */
+                         gsd_smartcard_service_sync_token (priv->service, old_card, cancellable);
+                 }
+ 
+                 g_hash_table_remove (operation->smartcards, GINT_TO_POINTER ((int) slot_id));
+         }
+ 
+         if (PK11_IsPresent (card)) {
+                 g_debug ("Detected smartcard insertion event in slot %d", (int) slot_id);
+ 
+                 g_hash_table_replace (operation->smartcards,
+                                       GINT_TO_POINTER ((int) slot_id),
 -- 
 1.8.3.1
 
