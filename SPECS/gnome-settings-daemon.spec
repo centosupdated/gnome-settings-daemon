@@ -1,6 +1,6 @@
 Name:           gnome-settings-daemon
 Version:        3.8.6.1
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 Group:          System Environment/Daemons
@@ -21,6 +21,8 @@ Patch5:         0003-media-keys-Allow-the-power-key-in-more-places.patch
 Patch6:         translations.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1047921
 Patch7:         0001-keyboard-Apply-num-lock-to-newly-connected-keyboards.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1081093
+Patch8:         0001-power-Check-that-the-output-is-connected-when-determ.patch
 
 Requires: control-center-filesystem
 Requires: colord
@@ -93,6 +95,7 @@ The %{name}-updates package contains the updates plugin for %{name}
 %patch5 -p1
 %patch6 -p2 -b .translations
 %patch7 -p1
+%patch8 -p1
 
 autoreconf -i -f
 
@@ -269,6 +272,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.updates.gschema.xml
 
 %changelog
+* Fri May  2 2014 Rui Matos <rmatos@redhat.com> - 3.8.6.1-9
+- Check that the output is connected when determining if it's ON
+Resolves: #1081093
+
 * Tue Feb 11 2014 Ray Strode <rstrode@redhat.com> 3.8.6.1-8
 - Be more lenient of wonky smartcard hardware/drivers
 Resolves: #1061785
