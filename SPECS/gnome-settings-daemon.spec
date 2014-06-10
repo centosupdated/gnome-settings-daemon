@@ -1,6 +1,6 @@
 Name:           gnome-settings-daemon
 Version:        3.8.6.1
-Release:        9%{?dist}
+Release:        9%{?dist}.1
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 Group:          System Environment/Daemons
@@ -23,6 +23,8 @@ Patch6:         translations.patch
 Patch7:         0001-keyboard-Apply-num-lock-to-newly-connected-keyboards.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1081093
 Patch8:         0001-power-Check-that-the-output-is-connected-when-determ.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1096064
+Patch9:         input-device-mapping.patch
 
 Requires: control-center-filesystem
 Requires: colord
@@ -96,6 +98,7 @@ The %{name}-updates package contains the updates plugin for %{name}
 %patch6 -p2 -b .translations
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 autoreconf -i -f
 
@@ -272,6 +275,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.updates.gschema.xml
 
 %changelog
+* Mon May  12 2014 Carlos Garnacho <cgarnach@redhat.com> - 3.8.6.1-9.1
+- Fix mapping of touchscreens and other tablet devices
+Resolves: #1096064
+
 * Fri May  2 2014 Rui Matos <rmatos@redhat.com> - 3.8.6.1-9
 - Check that the output is connected when determining if it's ON
 Resolves: #1081093
