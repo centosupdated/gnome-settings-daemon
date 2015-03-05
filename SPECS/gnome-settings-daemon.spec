@@ -1,6 +1,6 @@
 Name:           gnome-settings-daemon
 Version:        3.8.6.1
-Release:        9%{?dist}.1
+Release:        12%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 Group:          System Environment/Daemons
@@ -23,8 +23,14 @@ Patch6:         translations.patch
 Patch7:         0001-keyboard-Apply-num-lock-to-newly-connected-keyboards.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1081093
 Patch8:         0001-power-Check-that-the-output-is-connected-when-determ.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1096064
+# https://bugzilla.redhat.com/show_bug.cgi?id=1029612
 Patch9:         input-device-mapping.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1108934
+Patch10:        0001-media-keys-Add-XF86AudioMicMute-as-a-mic-mute-key.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1145144
+Patch11:	0001-remote-display-Stop-watching-the-D-Bus-name-on-stop.patch
+Patch12:	0002-remote-display-Stop-plugin-when-exiting.patch
+Patch13:	0003-remote-display-Initialise-cancellable.patch
 
 Requires: control-center-filesystem
 Requires: colord
@@ -99,6 +105,10 @@ The %{name}-updates package contains the updates plugin for %{name}
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
 
 autoreconf -i -f
 
@@ -275,9 +285,17 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.updates.gschema.xml
 
 %changelog
-* Mon May  12 2014 Carlos Garnacho <cgarnach@redhat.com> - 3.8.6.1-9.1
+* Tue Sep 30 2014 Matthias Clasen <mclasen@redhat.com> 3.8.6.1-12
+- Fix a crash in the remote-display plugin
+Resolves: #1145144
+
+* Fri Sep 05 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6.1-11
+- Add support for XF86AudioMicMute
+Resolves: #1108934
+
+* Wed May  7 2014 Carlos Garnacho <cgarnach@redhat.com> - 3.8.6.1-10
 - Fix mapping of touchscreens and other tablet devices
-Resolves: #1096064
+Resolves: #1029612
 
 * Fri May  2 2014 Rui Matos <rmatos@redhat.com> - 3.8.6.1-9
 - Check that the output is connected when determining if it's ON
