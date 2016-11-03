@@ -7,7 +7,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.14.4
-Release:        9%{?dist}
+Release:        12%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 Group:          System Environment/Daemons
@@ -29,6 +29,15 @@ Patch4: 0001-mouse-Do-not-disable-touchpad-buttons.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1260081
 Patch5: 0001-smartcard-use-NSS_InitContext-instead-of-NSS_Initial.patch
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=745104
+Patch6: 0001-remote-display-Remove-spice-special-casing.patch
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=766553
+Patch7: 0001-color-Ignore-fake-VNC-devices.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1304275
+Patch8: gnome-settings-daemon-3.14.4-EL7.3_translations.patch
 
 Requires: control-center-filesystem
 Requires: colord
@@ -110,6 +119,9 @@ developing applications that use %{name}.
 %patch3 -p1 -b .power-actions-when-locked
 %patch4 -p1 -b .touchpad-buttons
 %patch5 -p1 -b .smartcard-fix
+%patch6 -p1 -b .spice-detection
+%patch7 -p1 -b .vnc-color-ignore
+%patch8 -p1 -b .translations
 
 autoreconf -i -f
 
@@ -281,6 +293,18 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_libexecdir}/gsd-test-xsettings
 
 %changelog
+* Thu Jun 30 2016 Bastien Nocera <bnocera@redhat.com> - 3.14.4-12
+- Update translation
+Resolves: #1304275
+
+* Tue May 17 2016 Richard Hughes <rhughes@redhat.com> - 3.14.4-11
+- Ignore fake VNC devices, they can't be color managed anyway.
+Resolves: #1300937
+
+* Tue Apr 12 2016 Bastien Nocera <bnocera@redhat.com> - 3.14.4-10
+- Disable spice detection, not needed with Virgil
+Resolves: #1296111
+
 * Mon Sep 14 2015 Ray Strode <rstrode@redhat.com> 3.14.4-9
 - Apply patch from previous fix
 Resolves: #1260081
