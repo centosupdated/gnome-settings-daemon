@@ -1,87 +1,69 @@
-%global gtk3_version 3.12.0
+%global gtk3_version 3.15.3
 %global gnome_desktop_version 3.11.1
 %global libgweather_version 3.9.5
-%global gsettings_desktop_schemas_version 3.9.91
-%global geoclue_version 2.1.10-2
+%global gsettings_desktop_schemas_version 3.20.0
 %global geocode_glib_version 3.10.0
+%global geoclue_version 2.3.1
 
 Name:           gnome-settings-daemon
-Version:        3.14.4
-Release:        12%{?dist}
+Version:        3.22.2
+Release:        5%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
-Group:          System Environment/Daemons
 License:        GPLv2+
-URL:            http://download.gnome.org/sources/%{name}
-#VCS: git:git://git.gnome.org/gnome-settings-daemon
-Source:         http://download.gnome.org/sources/%{name}/3.14/%{name}-%{version}.tar.xz
-# disable wacom for ppc/ppc64 (used on RHEL)
-Patch0:         %{name}-3.5.4-ppc-no-wacom.patch
-# export session bus id as an xsetting
-Patch1: 0001-Export-the-session-bus-ID-as-an-xsetting.patch
+URL:            https://download.gnome.org/sources/%{name}
+Source0:        https://download.gnome.org/sources/%{name}/3.22/%{name}-%{version}.tar.xz
 
-Patch2: 0001-screenshot-utils-don-t-use-colons-in-filenames.patch
+Patch0:         smarter-pad-osd-layout.patch
+BuildRequires:  autoconf automake libtool gnome-common
 
-Patch3: allow-non-interactive-power-actions-when-locked.patch
+Patch1:         revert-sharing-fix-function-arguments.patch
+Patch2:         revert-sharing-use-systemd-to-track-running-services.patch
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1075190
-Patch4: 0001-mouse-Do-not-disable-touchpad-buttons.patch
+Patch3:         0001-media-keys-Fix-mmkeys-D-Bus-API-to-match-API-docs.patch
+Patch4:         0001-data-Fix-GConf-GSettings-convert-script.patch
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1260081
-Patch5: 0001-smartcard-use-NSS_InitContext-instead-of-NSS_Initial.patch
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=745104
-Patch6: 0001-remote-display-Remove-spice-special-casing.patch
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=766553
-Patch7: 0001-color-Ignore-fake-VNC-devices.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1304275
-Patch8: gnome-settings-daemon-3.14.4-EL7.3_translations.patch
-
-Requires: control-center-filesystem
-Requires: colord
-
-BuildRequires:  gtk3-devel >= %{gtk3_version}
-BuildRequires:  gnome-desktop3-devel >= %{gnome_desktop_version}
-BuildRequires:  xorg-x11-proto-devel libXxf86misc-devel
-BuildRequires:  pulseaudio-libs-devel
-BuildRequires:  libgnomekbd-devel
-BuildRequires:  libnotify-devel
+BuildRequires:  pkgconfig(alsa)
+BuildRequires:  pkgconfig(colord) >= 1.0.2
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(geoclue-2.0) >= %{geoclue_version}
+BuildRequires:  pkgconfig(geocode-glib-1.0) >= %{geocode_glib_version}
+BuildRequires:  pkgconfig(gnome-desktop-3.0) >= %{gnome_desktop_version}
+BuildRequires:  pkgconfig(gsettings-desktop-schemas) >= %{gsettings_desktop_schemas_version}
+BuildRequires:  pkgconfig(gtk+-3.0) >= %{gtk3_version}
+BuildRequires:  pkgconfig(gudev-1.0)
+BuildRequires:  pkgconfig(gweather-3.0) >= %{libgweather_version}
+BuildRequires:  pkgconfig(lcms2) >= 2.2
+BuildRequires:  pkgconfig(libcanberra-gtk3)
+BuildRequires:  pkgconfig(libgeoclue-2.0)
+BuildRequires:  pkgconfig(libnm)
+BuildRequires:  pkgconfig(libnotify)
+BuildRequires:  pkgconfig(libpulse)
+BuildRequires:  pkgconfig(libpulse-mainloop-glib)
+BuildRequires:  pkgconfig(librsvg-2.0)
+BuildRequires:  pkgconfig(nss)
+BuildRequires:  pkgconfig(polkit-gobject-1)
+BuildRequires:  pkgconfig(upower-glib)
+BuildRequires:  pkgconfig(x11)
+BuildRequires:  pkgconfig(xi)
+BuildRequires:  pkgconfig(xtst)
+BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  gettext intltool
-BuildRequires:  fontconfig-devel
-BuildRequires:  geoclue2-devel >= %{geoclue_version}
-BuildRequires:  geocode-glib-devel >= %{geocode_glib_version}
-BuildRequires:  libcanberra-devel
-BuildRequires:  polkit-devel
-BuildRequires:  autoconf automake libtool
-BuildRequires:  libxklavier-devel
-BuildRequires:  gsettings-desktop-schemas-devel >= %{gsettings_desktop_schemas_version}
-BuildRequires:  PackageKit-glib-devel
 BuildRequires:  cups-devel
-BuildRequires:  upower-devel
-BuildRequires:  libgudev1-devel
-BuildRequires:  libgweather-devel >= %{libgweather_version}
-BuildRequires:  librsvg2-devel
-BuildRequires:  nss-devel
-BuildRequires:  colord-devel >= 0.1.12
-BuildRequires:  lcms2-devel >= 2.2
-BuildRequires:  libXi-devel libXfixes-devel
-BuildRequires:  systemd-devel
-BuildRequires:  libXtst-devel
 %if 0%{?fedora}
-BuildRequires:  libwayland-client-devel
+BuildRequires:  pkgconfig(wayland-client)
 %endif
 BuildRequires:  libxslt
 BuildRequires:  docbook-style-xsl
-BuildRequires:  xkeyboard-config-devel
-BuildRequires:  NetworkManager-glib-devel
-%ifnarch s390 s390x %{?rhel:ppc ppc64}
-BuildRequires:  libwacom-devel >= 0.7
-BuildRequires:  xorg-x11-drv-wacom-devel
+%ifnarch s390 s390x
+BuildRequires:  pkgconfig(libwacom) >= 0.7
+BuildRequires:  pkgconfig(xorg-wacom)
 %endif
 
 Requires: colord
+%if 0%{?fedora}
+Requires: iio-sensor-proxy
+%endif
 Requires: geoclue2 >= %{geoclue_version}
 Requires: geocode-glib%{?_isa} >= %{geocode_glib_version}
 Requires: gnome-desktop3%{?_isa} >= %{gnome_desktop_version}
@@ -102,7 +84,6 @@ handles global keybindings, as well as a number of desktop-wide settings.
 
 %package        devel
 Summary:        Development files for %{name}
-Group:          Development/Libraries
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description    devel
@@ -111,19 +92,13 @@ developing applications that use %{name}.
 
 %prep
 %setup -q
-%if 0%{?rhel}
-%patch0 -p1 -b .ppc-no-wacom
-%endif
-%patch1 -p1 -b .session-id
-%patch2 -p1 -b .screenshot-filename
-%patch3 -p1 -b .power-actions-when-locked
-%patch4 -p1 -b .touchpad-buttons
-%patch5 -p1 -b .smartcard-fix
-%patch6 -p1 -b .spice-detection
-%patch7 -p1 -b .vnc-color-ignore
-%patch8 -p1 -b .translations
+%patch0 -p1 -b .smarter-pad-osd-layout
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
-autoreconf -i -f
+autoreconf -f -i
 
 %build
 %configure --disable-static \
@@ -135,7 +110,7 @@ make %{?_smp_mflags}
 
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 
 %find_lang %{name} --with-gnome
@@ -157,7 +132,8 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor >&/dev/null || :
 glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 
 %files -f %{name}.lang
-%doc AUTHORS COPYING NEWS
+%license COPYING
+%doc AUTHORS NEWS
 
 # list plugins explicitly, so we notice if one goes missing
 # some of these don't have a separate gschema
@@ -211,7 +187,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.peripherals.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.peripherals.wacom.gschema.xml
 
-%ifnarch s390 s390x %{?rhel:ppc ppc64}
+%ifnarch s390 s390x
 %{_libdir}/gnome-settings-daemon-3.0/wacom.gnome-settings-plugin
 %{_libdir}/gnome-settings-daemon-3.0/libgsdwacom.so
 %{_libexecdir}/gsd-wacom-led-helper
@@ -237,9 +213,6 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_libdir}/gnome-settings-daemon-3.0/liborientation.so
 %{_libdir}/gnome-settings-daemon-3.0/orientation.gnome-settings-plugin
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.orientation.gschema.xml
-
-%{_libdir}/gnome-settings-daemon-3.0/libcursor.so
-%{_libdir}/gnome-settings-daemon-3.0/cursor.gnome-settings-plugin
 
 %{_libdir}/gnome-settings-daemon-3.0/libsharing.so
 %{_libdir}/gnome-settings-daemon-3.0/sharing.gnome-settings-plugin
@@ -267,16 +240,13 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %files devel
 %{_includedir}/gnome-settings-daemon-3.0
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
-%dir %{_datadir}/gnome-settings-daemon-3.0
-%{_datadir}/gnome-settings-daemon-3.0/input-device-example.sh
-%ifnarch s390 s390x %{?rhel:ppc ppc64}
+%ifnarch s390 s390x
 %{_libexecdir}/gsd-list-wacom
 %{_libexecdir}/gsd-test-wacom
 %{_libexecdir}/gsd-test-wacom-osd
 %endif
 %{_libexecdir}/gsd-test-a11y-keyboard
 %{_libexecdir}/gsd-test-a11y-settings
-%{_libexecdir}/gsd-test-cursor
 %{_libexecdir}/gsd-test-datetime
 %{_libexecdir}/gsd-test-housekeeping
 %{_libexecdir}/gsd-test-input-helper
@@ -293,6 +263,41 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_libexecdir}/gsd-test-xsettings
 
 %changelog
+* Thu Jun 08 2017 Carlos Garnacho <cgarnach@redhat.com> - 3.22.2-5
+- Fix GConf->GSettings convert script to latest setting interfaces
+  Resolves: #1435410
+
+* Wed May 10 2017 Rui Matos <rmatos@redhat.com> - 3.22.2-4
+- Fix media keys code to match API documentation
+  Resolves: #1444908
+
+* Fri May 05 2017 Bastien Nocera <bnocera@redhat.com> - 3.22.2-3
+- Fix 3.22.2-2 patch application
+Resolves: #1445381
+
+* Tue Mar 14 2017 Ondrej Holy <oholy@redhat.com> - 3.22.2-2
+- Revert usage of systemd to handle vino-server
+- Resolves: #1445381
+
+* Tue Mar 14 2017 Bastien Nocera <bnocera@redhat.com> - 3.22.2-1
++ gnome-settings-daemon-3.22.2-1
+- Update to 3.22.2
+- Fixes bugs in custom keyboard shortcuts handling and a smartcard
+  regression
+Resolves: #1425487
+
+* Fri Mar 10 2017 Carlos Garnacho <cgarnach@redhat.com> - 3.22.1-3
+- Remove a hard dep on iio-sensor-proxy
+- Resolves: #1342994
+
+* Fri Feb 17 2017 Kalev Lember <klember@redhat.com> - 3.22.1-2
+- Remove a hard dep on iio-sensor-proxy
+- Resolves: #1386958
+
+* Wed Oct 19 2016 Kalev Lember <klember@redhat.com> - 3.22.1-1
+- Update to 3.22.1
+- Resolves: #1386958
+
 * Thu Jun 30 2016 Bastien Nocera <bnocera@redhat.com> - 3.14.4-12
 - Update translation
 Resolves: #1304275
