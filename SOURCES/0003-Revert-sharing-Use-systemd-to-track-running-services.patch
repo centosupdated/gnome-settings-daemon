@@ -1,7 +1,7 @@
-From a03367dfd70133a39b5bb35f1718053b2c55d1e7 Mon Sep 17 00:00:00 2001
-From: Ondrej Holy <oholy@redhat.com>
-Date: Wed, 26 Apr 2017 15:01:09 +0200
-Subject: [PATCH 2/2] Revert "sharing: Use systemd to track running services"
+From dc9f7c0adc0b65aec010586e8b9848db5f0964de Mon Sep 17 00:00:00 2001
+From: Rui Matos <tiagomatos@gmail.com>
+Date: Wed, 11 Oct 2017 18:10:54 +0200
+Subject: [PATCH 3/3] Revert "sharing: Use systemd to track running services"
 
 This reverts commit e0b7f4143bdd201c824499dd09159f5890a07c6a.
 ---
@@ -9,10 +9,10 @@ This reverts commit e0b7f4143bdd201c824499dd09159f5890a07c6a.
  1 file changed, 55 insertions(+), 59 deletions(-)
 
 diff --git a/plugins/sharing/gsd-sharing-manager.c b/plugins/sharing/gsd-sharing-manager.c
-index 0c38a916..c8a81823 100644
+index 26663442..b24c4814 100644
 --- a/plugins/sharing/gsd-sharing-manager.c
 +++ b/plugins/sharing/gsd-sharing-manager.c
-@@ -39,6 +39,8 @@
+@@ -38,6 +38,8 @@
  typedef struct {
          const char  *name;
          GSettings   *settings;
@@ -21,7 +21,7 @@ index 0c38a916..c8a81823 100644
  } ServiceInfo;
  
  struct GsdSharingManagerPrivate
-@@ -100,72 +102,48 @@ static const char * const services[] = {
+@@ -104,72 +106,48 @@ static const char * const services[] = {
  };
  
  static void
@@ -125,7 +125,7 @@ index 0c38a916..c8a81823 100644
  }
  
  #ifdef HAVE_NETWORK_MANAGER
-@@ -198,6 +176,22 @@ service_is_enabled_on_current_connection (GsdSharingManager *manager,
+@@ -202,6 +180,22 @@ service_is_enabled_on_current_connection (GsdSharingManager *manager,
  #endif /* HAVE_NETWORK_MANAGER */
  
  static void
@@ -148,7 +148,7 @@ index 0c38a916..c8a81823 100644
  gsd_sharing_manager_sync_services (GsdSharingManager *manager)
  {
          GList *services, *l;
-@@ -212,10 +206,12 @@ gsd_sharing_manager_sync_services (GsdSharingManager *manager)
+@@ -216,10 +210,12 @@ gsd_sharing_manager_sync_services (GsdSharingManager *manager)
                      service_is_enabled_on_current_connection (manager, service))
                          should_be_started = TRUE;
  
@@ -166,5 +166,5 @@ index 0c38a916..c8a81823 100644
          g_list_free (services);
  }
 -- 
-2.12.2
+2.13.5
 
