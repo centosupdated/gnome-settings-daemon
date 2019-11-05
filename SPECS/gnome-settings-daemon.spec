@@ -1,26 +1,25 @@
-%global glib2_version 2.53.0
-%global gtk3_version 3.15.3
-%global gnome_desktop_version 3.27.90
-%global libgweather_version 3.9.5
-%global gsettings_desktop_schemas_version 3.23.3
+%global glib2_version 2.56
 %global geocode_glib_version 3.10.0
+%global gnome_desktop_version 3.27.90
+%global gsettings_desktop_schemas_version 3.27.90
+%global gtk3_version 3.15.3
+%global libgweather_version 3.9.5
 %global geoclue_version 2.3.1
 
 Name:           gnome-settings-daemon
-Version:        3.28.1
-Release:        2%{?dist}
+Version:        3.32.0
+Release:        4%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
 URL:            https://download.gnome.org/sources/%{name}
-Source0:        https://download.gnome.org/sources/%{name}/3.28/%{name}-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/%{name}/3.32/%{name}-%{version}.tar.xz
 Source1:        org.gnome.settings-daemon.plugins.power.gschema.override
 
-Patch0:         0001-keyboard-Enable-ibus-for-OSK-purposes.patch
-
+BuildRequires:  meson >= 0.44.0
+BuildRequires:  gcc
 BuildRequires:  cups-devel
 BuildRequires:  gettext
-BuildRequires:  meson
 BuildRequires:  perl-interpreter
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(colord) >= 1.0.2
@@ -46,7 +45,6 @@ BuildRequires:  pkgconfig(polkit-gobject-1)
 BuildRequires:  pkgconfig(upower-glib)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xi)
-BuildRequires:  pkgconfig(xtst)
 BuildRequires:  pkgconfig(wayland-client)
 %ifnarch s390 s390x
 BuildRequires:  pkgconfig(libwacom) >= 0.7
@@ -76,6 +74,13 @@ Conflicts: gnome-session < 3.27.90
 # functionality was moved to mutter; this conflict here makes sure not to break
 # older gdm, gnome-session and gnome-shell releases that expect the functionality
 Conflicts: gnome-shell < 3.25.4
+
+Patch00001: 0001-account-first-cut-at-account-plugin.patch
+Patch00002: 0002-account-reshow-the-notification-when-screen-unlocks.patch
+Patch00003: 0003-account-display-nag-screen-periodically.patch
+Patch00004: 0004-account-don-t-poll-more-frequently-than-notification.patch
+
+Patch10001: 0001-housekeeping-Add-a-GPU-memory-usage-notification.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -111,6 +116,10 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 
 # list daemons explicitly, so we notice if one goes missing
 # some of these don't have a separate gschema
+%{_libexecdir}/gsd-account
+%{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Account.desktop
+%{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.account.gschema.xml
+
 %{_libexecdir}/gsd-clipboard
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Clipboard.desktop
 
@@ -195,9 +204,24 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %files devel
 %{_includedir}/gnome-settings-daemon-3.0
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
-%{_libexecdir}/gsd-test-input-helper
 
 %changelog
+* Tue Jul 09 2019 Richard Hughes <rhughes@redhat.com> - 3.32.0-4
+- Remove the subman plugin -- move to a 8.2 feature instead.
+- Resolves: #1720249
+
+* Mon Jun 17 2019 Richard Hughes <rhughes@redhat.com> - 3.32.0-3
+- Add a new plugin to provide system subscription information
+- Resolves: #1720249
+
+* Mon Jun 10 2019 Ray Strode <rstrode@redhat.com> - 3.32.0-2
+- Add dropped patches
+  Related: #1674382
+
+* Thu May 23 2019 Florian Müllner <fmuellner@redhat.com> - 3.32.0-1
+- Update to 3.32.0
+  Resolves: #1698929
+
 * Mon Jan 14 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-2
 - Enable IBus for OSK purposes, necessary for focus tracking
   Resolves: #1626105
