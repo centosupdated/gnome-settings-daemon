@@ -8,7 +8,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.28.1
-Release:        5%{?dist}
+Release:        8%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -33,6 +33,12 @@ Patch41:        0002-smartcard-handle-a-smartcard-getting-removed-very-sh.patch
 Patch50:         gnome-settings-daemon-python3.patch
 
 Patch51:        enable-ibus-osk-purpose.patch
+
+Patch52:        0001-rfkill-Use-GUdev-to-monitor-rfkill-device-presence.patch
+
+Patch53:        0001-xsettings-don-t-complain-at-start-up-when-fetching-w.patch
+
+Patch54:        0001-common-Add-display-mapping-check-specific-for-the-De.patch
 
 BuildRequires:  cups-devel
 BuildRequires:  gettext
@@ -234,6 +240,18 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_libexecdir}/gsd-test-input-helper
 
 %changelog
+* Fri Sep 06 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-8
+- Add display mapping check specific for the Dell Canvas
+  Resolves: #1548320
+
+* Thu Aug 08 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-7
+- Fallback scale properly without org.gnome.Mutter.DisplayConfig
+  Resolves: #1556776
+
+* Wed Aug 07 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-6
+- Handle rfkill device disappearing
+  Resolves: #1691197
+
 * Mon Jul 22 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-5
 - Added patch for - keyboard: Enable ibus for OSK purposes
   Resolves: #1632904
