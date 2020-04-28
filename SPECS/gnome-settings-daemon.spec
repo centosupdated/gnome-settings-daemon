@@ -1,14 +1,14 @@
 %global glib2_version 2.56
 %global geocode_glib_version 3.10.0
 %global gnome_desktop_version 3.27.90
-%global gsettings_desktop_schemas_version 3.27.90
+%global gsettings_desktop_schemas_version 3.32.0-4
 %global gtk3_version 3.15.3
 %global libgweather_version 3.9.5
 %global geoclue_version 2.3.1
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        4%{?dist}
+Release:        9%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(gsettings-desktop-schemas) >= %{gsettings_desktop_sche
 BuildRequires:  pkgconfig(gtk+-3.0) >= %{gtk3_version}
 BuildRequires:  pkgconfig(gudev-1.0)
 BuildRequires:  pkgconfig(gweather-3.0) >= %{libgweather_version}
+BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(lcms2) >= 2.2
 BuildRequires:  pkgconfig(libcanberra-gtk3)
 BuildRequires:  pkgconfig(libgeoclue-2.0)
@@ -79,8 +80,15 @@ Patch00001: 0001-account-first-cut-at-account-plugin.patch
 Patch00002: 0002-account-reshow-the-notification-when-screen-unlocks.patch
 Patch00003: 0003-account-display-nag-screen-periodically.patch
 Patch00004: 0004-account-don-t-poll-more-frequently-than-notification.patch
+Patch00005: 0001-smartcard-Cancel-cancellable-when-stopping.patch
+Patch00006: 0001-xsettings-Add-an-entry-for-the-overlay-scrolling-set.patch
 
 Patch10001: 0001-housekeeping-Add-a-GPU-memory-usage-notification.patch
+
+# Subscription manager integration
+Patch10002: 0001-subman-Add-a-new-plugin-to-provide-system-subscripti.patch
+Patch10003: 0001-subman-Add-InstalledProducts-dbus-property-for-g-c-c.patch
+Patch10004: 0001-subman-Increase-RHSM-dbus-call-timeouts.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -192,6 +200,12 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Sharing.desktop
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.sharing.gschema.xml
 
+%{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Subscription.desktop
+%{_libexecdir}/gsd-subman
+%{_libexecdir}/gsd-subman-helper
+%{_datadir}/polkit-1/actions/org.gnome.settings-daemon.plugins.subman.policy
+%{_datadir}/polkit-1/rules.d/org.gnome.settings-daemon.plugins.subman.rules
+
 %{_libdir}/gnome-settings-daemon-3.0/libgsd.so
 
 /usr/lib/udev/rules.d/*.rules
@@ -206,6 +220,28 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Fri Nov 22 2019 Benjamin Otte <otte@redhat.com> - 3.32.0-9
+- Update gsettings-deskto-schemas dependency for new setting
+  Resolves: #1775683, #1723462
+
+* Thu Nov 21 2019 Benjamin Otte <otte@redhat.com> - 3.32.0-8
+- Add upstream setting for overlay scrolling
+  Resolves: #1723462
+
+* Mon Nov 18 2019 Kalev Lember <klember@redhat.com> - 3.32.0-7
+- Add a new plugin to provide system subscription information
+- Resolves: #1720249
+
+* Mon Nov 04 2019 Marek Kasik <mkasik@redhat.com> - 3.32.0-6
+- Initialize a variable from previous commit.
+- Previous commit made it possible to use uninitialized variable.
+- Detected by Coverity.
+- Related: #1742710
+
+* Mon Nov 04 2019 Marek Kasik <mkasik@redhat.com> - 3.32.0-5
+- Cancel cancellable when stopping smartcard plugin to avoid crash
+- Resolves: #1742710
+
 * Tue Jul 09 2019 Richard Hughes <rhughes@redhat.com> - 3.32.0-4
 - Remove the subman plugin -- move to a 8.2 feature instead.
 - Resolves: #1720249
