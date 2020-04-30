@@ -8,7 +8,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        9%{?dist}
+Release:        9%{?dist}.0.1
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -32,7 +32,6 @@ BuildRequires:  pkgconfig(gsettings-desktop-schemas) >= %{gsettings_desktop_sche
 BuildRequires:  pkgconfig(gtk+-3.0) >= %{gtk3_version}
 BuildRequires:  pkgconfig(gudev-1.0)
 BuildRequires:  pkgconfig(gweather-3.0) >= %{libgweather_version}
-BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(lcms2) >= 2.2
 BuildRequires:  pkgconfig(libcanberra-gtk3)
 BuildRequires:  pkgconfig(libgeoclue-2.0)
@@ -84,11 +83,6 @@ Patch00005: 0001-smartcard-Cancel-cancellable-when-stopping.patch
 Patch00006: 0001-xsettings-Add-an-entry-for-the-overlay-scrolling-set.patch
 
 Patch10001: 0001-housekeeping-Add-a-GPU-memory-usage-notification.patch
-
-# Subscription manager integration
-Patch10002: 0001-subman-Add-a-new-plugin-to-provide-system-subscripti.patch
-Patch10003: 0001-subman-Add-InstalledProducts-dbus-property-for-g-c-c.patch
-Patch10004: 0001-subman-Increase-RHSM-dbus-call-timeouts.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -199,12 +193,6 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libexecdir}/gsd-sharing
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Sharing.desktop
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.sharing.gschema.xml
-
-%{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Subscription.desktop
-%{_libexecdir}/gsd-subman
-%{_libexecdir}/gsd-subman-helper
-%{_datadir}/polkit-1/actions/org.gnome.settings-daemon.plugins.subman.policy
-%{_datadir}/polkit-1/rules.d/org.gnome.settings-daemon.plugins.subman.rules
 
 %{_libdir}/gnome-settings-daemon-3.0/libgsd.so
 
