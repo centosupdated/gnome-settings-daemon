@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        9%{?dist}.0.1
+Release:        10%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -117,6 +117,7 @@ developing applications that use %{name}.
 %patch00004 -p 1
 %patch00005 -p 1
 %patch00006 -p 1
+
 %patch10001 -p 1
 
 %if %{with subman}
@@ -242,6 +243,10 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Thu Aug 13 2020 Carl George <carl@redhat.com> - 3.32.0-10
+- Disable subman plugin on CentOS
+  Resolves: #1827030
+
 * Fri Nov 22 2019 Benjamin Otte <otte@redhat.com> - 3.32.0-9
 - Update gsettings-deskto-schemas dependency for new setting
   Resolves: #1775683, #1723462
