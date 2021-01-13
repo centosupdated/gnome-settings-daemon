@@ -8,7 +8,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -82,6 +82,9 @@ Patch00004: 0004-account-don-t-poll-more-frequently-than-notification.patch
 Patch00005: 0001-smartcard-Cancel-cancellable-when-stopping.patch
 Patch00006: 0001-xsettings-Add-an-entry-for-the-overlay-scrolling-set.patch
 
+# Handle org.gnome.Shell.Screencast Stopped signal (#1705392)
+Patch00007: 0001-media-keys-Mark-screen-cast-as-stopped-if-it-was-sig.patch
+
 Patch10001: 0001-housekeeping-Add-a-GPU-memory-usage-notification.patch
 
 %description
@@ -105,6 +108,7 @@ developing applications that use %{name}.
 %patch00004 -p 1
 %patch00005 -p 1
 %patch00006 -p 1
+%patch00007 -p 1
 
 %patch10001 -p 1
 
@@ -218,6 +222,10 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Tue Jan 05 2021 Jonas Ådahl <jadahl@redhat.com> - 3.32.0-12
+- Handle org.gnome.Shell.Screencast Stopped signal
+  Related: #1705392
+
 * Wed Sep 02 2020 Ray Strode <rstrode@redhat.com> - 3.32.0-11
 - Remove subman plugin for now
   Resolves: #1872457
