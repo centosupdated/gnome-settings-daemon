@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -114,6 +114,9 @@ Patch50012: 0012-subman-Add-DBus-API-to-subscribe-for-updates-on-alre.patch
 Patch50013: 0013-subman-Improve-subscription-status-handling.patch
 Patch50014: 0014-subman-Drop-LAST-from-status-enum.patch
 Patch50015: 0015-subman-Clean-up-notification-behavior.patch
+Patch50016: 0016-subman-Update-POTFILES.in.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1876291
+Patch50017: 0017-Update-translations.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -128,35 +131,7 @@ The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
 %prep
-%setup -q
-
-%patch00001 -p 1
-%patch00002 -p 1
-%patch00003 -p 1
-%patch00004 -p 1
-%patch10001 -p 1
-%patch20001 -p 1
-%patch30001 -p 1
-%patch40001 -p 1
-
-%if %{with subman}
-%patch50001 -p 1
-%patch50002 -p 1
-%patch50003 -p 1
-%patch50004 -p 1
-%patch50005 -p 1
-%patch50006 -p 1
-%patch50007 -p 1
-%patch50008 -p 1
-%patch50009 -p 1
-%patch50010 -p 1
-%patch50011 -p 1
-%patch50012 -p 1
-%patch50013 -p 1
-%patch50014 -p 1
-%patch50015 -p 1
-%endif
-
+%autosetup -S git
 
 %build
 %meson
@@ -253,13 +228,11 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Sharing.desktop
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.sharing.gschema.xml
 
-%if %{with subman}
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Subscription.desktop
 %{_libexecdir}/gsd-subman
 %{_libexecdir}/gsd-subman-helper
 %{_datadir}/polkit-1/actions/org.gnome.settings-daemon.plugins.subman.policy
 %{_datadir}/polkit-1/rules.d/org.gnome.settings-daemon.plugins.subman.rules
-%endif
 
 %{_libdir}/gnome-settings-daemon-3.0/libgsd.so
 
@@ -275,6 +248,10 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Mon Mar 01 2021 Kalev Lember <klember@redhat.com> - 3.32.0-14
+- Update fr, ja, zh_CN translations
+- Resolves: #1876291
+
 * Thu Jan 21 2021 Ray Strode <rstrode@redhat.com> - 3.32.0-13
 - Add back subscription-manager plugin
   Related: #1870837
