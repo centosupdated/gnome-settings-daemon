@@ -1,0 +1,25 @@
+From ad622a6806c37adbfcf84e2286487376e0c9d18a Mon Sep 17 00:00:00 2001
+From: Carlos Garnacho <carlosg@gnome.org>
+Date: Fri, 16 Jul 2021 23:47:25 +0200
+Subject: [PATCH] Revert "media-keys: Add support for new XF86RFKill keysym"
+
+This reverts commit 7fffc28b050db4c2561890e64803f890bfc1e9b3.
+---
+ plugins/media-keys/shortcuts-list.h | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/plugins/media-keys/shortcuts-list.h b/plugins/media-keys/shortcuts-list.h
+index 00a15b64..9bd81b8f 100644
+--- a/plugins/media-keys/shortcuts-list.h
++++ b/plugins/media-keys/shortcuts-list.h
+@@ -107,7 +107,6 @@ static struct {
+         { BATTERY_KEY, NULL, N_("Battery Status"), "XF86Battery", GSD_ACTION_MODE_LAUNCHER },
+         { RFKILL_KEY, NULL, N_("Toggle Airplane Mode"), "XF86WLAN", GSD_ACTION_MODE_LAUNCHER },
+         { RFKILL_KEY, NULL, N_("Toggle Airplane Mode"), "XF86UWB", GSD_ACTION_MODE_LAUNCHER },
+-        { RFKILL_KEY, NULL, N_("Toggle Airplane Mode"), "XF86RFKill", GSD_ACTION_MODE_LAUNCHER },
+         { BLUETOOTH_RFKILL_KEY, NULL, N_("Toggle Bluetooth"), "XF86Bluetooth", GSD_ACTION_MODE_LAUNCHER }
+ };
+ 
+-- 
+2.31.1
+

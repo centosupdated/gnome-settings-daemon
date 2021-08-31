@@ -8,7 +8,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.28.1
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -43,6 +43,11 @@ Patch54:        0001-common-Add-display-mapping-check-specific-for-the-De.patch
 Patch60:        0001-power-Only-disable-Suspend-Hibernate-actions-inside-.patch
 Patch61:        0001-power-Avoid-automatic-logout-in-GDM-greeter.patch
 Patch62:        0002-power-Never-register-sleep-timeout-for-logout-in-GDM.patch
+
+Patch63:        0001-media-keys-Do-not-access-GVariant-before-error-check.patch
+
+Patch64:        0001-housekeeping-Ignore-permission-issues-during-file-de.patch
+Patch65:        0001-Revert-media-keys-Add-support-for-new-XF86RFKill-key.patch
 
 BuildRequires:  cups-devel
 BuildRequires:  gettext
@@ -244,6 +249,14 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_libexecdir}/gsd-test-input-helper
 
 %changelog
+* Fri Jul 16 2021 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-11
+- Fix possible crash on gsd-media-keys startup
+  Resolves: #1878167
+- Ignore permission issues during gsd-housekeeping file deletion
+  Resolves: #1909954
+- Revert mapping of "XF86RFKill" key
+  Resolves: #1888412
+
 * Fri Oct 30 2020 Benjamin Berg <bberg@redhat.com> - 3.28.1-10
 - Prevent automatic logout warning in greeter sessions
   Related: #1729296
