@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        16%{?dist}
+Release:        16%{?dist}.0.1
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -136,8 +136,9 @@ developing applications that use %{name}.
 %autosetup -S git -N
 %autopatch -p 1 -M 50000
 %if %{with subman}
-%autopatch -p 1 -m 50001
+%autopatch -p 1 -m 50001 -M 50016
 %endif
+%autopatch -p 1 -m 50017
 
 %build
 %meson
