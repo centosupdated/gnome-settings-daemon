@@ -11,7 +11,7 @@
 
 Name:           gnome-settings-daemon
 Version:        40.0.1
-Release:        5%{?dist}.1
+Release:        5%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -194,17 +194,13 @@ cp %{SOURCE1} $RPM_BUILD_ROOT%{_datadir}/glib-2.0/schemas
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
-* Wed Sep 15 2021 Kalev Lember <klember@redhat.com> - 40.0.1-5.1
-- Rebuilt
-- Related: #2002166
-
 * Wed Sep 08 2021 Kalev Lember <klember@redhat.com> - 40.0.1-5
 - Fix the icon shown for subscription manager notifications
-- Related: #2002166
+- Related: #1937113
 
 * Thu Sep 02 2021 Kalev Lember <klember@redhat.com> - 40.0.1-4
 - Forward port subscription manager support from RHEL 8
-- Resolves: #2002166
+- Resolves: #1937113
 
 * Thu Aug 19 2021 Carlos Garnacho <cgarnach@redhat.com> - 40.0.1-3
 - Backport power saving changes
