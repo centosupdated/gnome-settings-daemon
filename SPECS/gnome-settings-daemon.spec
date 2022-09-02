@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        16%{?dist}.0.1
+Release:        16%{?dist}.1
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -120,6 +120,9 @@ Patch50017: 0017-Update-translations.patch
 
 Patch60001: 0001-power-Only-disable-Suspend-Hibernate-actions-inside-.patch
 
+Patch70001: 0001-power-Avoid-automatic-logout-in-GDM-greeter.patch
+Patch70002: 0002-power-Never-register-sleep-timeout-for-logout-in-GDM.patch
+
 %description
 A daemon to share settings from GNOME to other applications. It also
 handles global keybindings, as well as a number of desktop-wide settings.
@@ -133,12 +136,7 @@ The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
 %prep
-%autosetup -S git -N
-%autopatch -p 1 -M 50000
-%if %{with subman}
-%autopatch -p 1 -m 50001 -M 50016
-%endif
-%autopatch -p 1 -m 50017
+%autosetup -S git
 
 %build
 %meson
@@ -235,13 +233,11 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Sharing.desktop
 %{_datadir}/glib-2.0/schemas/org.gnome.settings-daemon.plugins.sharing.gschema.xml
 
-%if %{with subman}
 %{_sysconfdir}/xdg/autostart/org.gnome.SettingsDaemon.Subscription.desktop
 %{_libexecdir}/gsd-subman
 %{_libexecdir}/gsd-subman-helper
 %{_datadir}/polkit-1/actions/org.gnome.settings-daemon.plugins.subman.policy
 %{_datadir}/polkit-1/rules.d/org.gnome.settings-daemon.plugins.subman.rules
-%endif
 
 %{_libdir}/gnome-settings-daemon-3.0/libgsd.so
 
@@ -257,9 +253,13 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Wed Aug 31 2022 Tomas Popela <tpopela@redhat.com> - 3.32.0-16.el8_6.1
+- Prevent automatic logout warning in greeter sessions
+- Resolves: #2122964
+
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.32.0-16
 - Update pt_BR translations
-- Resolves: #1978612
+- Resolves: #2003069
 
 * Fri Aug 06 2021 Carlos Garnacho <cgarnach@redhat.com> - 3.32.0-15
 - Keep auto-logout working inside VMs
