@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        16%{?dist}
+Release:        16%{?dist}.1
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -119,6 +119,9 @@ Patch50016: 0016-subman-Update-POTFILES.in.patch
 Patch50017: 0017-Update-translations.patch
 
 Patch60001: 0001-power-Only-disable-Suspend-Hibernate-actions-inside-.patch
+
+Patch70001: 0001-power-Avoid-automatic-logout-in-GDM-greeter.patch
+Patch70002: 0002-power-Never-register-sleep-timeout-for-logout-in-GDM.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -250,9 +253,13 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Wed Aug 31 2022 Tomas Popela <tpopela@redhat.com> - 3.32.0-16.el8_6.1
+- Prevent automatic logout warning in greeter sessions
+- Resolves: #2122964
+
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.32.0-16
 - Update pt_BR translations
-- Resolves: #1978612
+- Resolves: #2003069
 
 * Fri Aug 06 2021 Carlos Garnacho <cgarnach@redhat.com> - 3.32.0-15
 - Keep auto-logout working inside VMs
