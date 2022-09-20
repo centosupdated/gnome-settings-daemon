@@ -11,7 +11,7 @@
 
 Name:           gnome-settings-daemon
 Version:        40.0.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -194,6 +194,10 @@ cp %{SOURCE1} $RPM_BUILD_ROOT%{_datadir}/glib-2.0/schemas
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Tue Aug 02 2022 Felipe Borges <feborges@redhat.com> - 40.0.1-7
+- Fix subscription manager registration with activation key
+  Resolves: #2113960
+
 * Mon Feb 14 2022 Ray Strode <rstrode@redhat.com> - 40.0.1-6
 - Update for non-deprecated subscription management API
   Resolves: #2049734
