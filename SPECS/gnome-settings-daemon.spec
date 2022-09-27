@@ -11,7 +11,7 @@
 
 Name:           gnome-settings-daemon
 Version:        40.0.1
-Release:        6%{?dist}
+Release:        8%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -69,6 +69,7 @@ Requires: libgweather%{?_isa} >= %{libgweather_version}
 
 Patch00001: 0001-power-Enable-power-saver-profile-when-low-on-battery.patch
 Patch00002: subscription-manager-support.patch
+Patch00003: im-module-setting-fix.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -194,6 +195,14 @@ cp %{SOURCE1} $RPM_BUILD_ROOT%{_datadir}/glib-2.0/schemas
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Mon Aug 01 2022 Felipe Borges <feborges@redhat.com> - 40.0.1-8
+- Fix registration with activation key
+  Resolves: #2100467
+
+* Wed Jul 13 2022 Carlos Garnacho <cgarnach@redhat.com> - 40.0.1-7
+- Manage im-context Xsetting dynamically
+  Resolves: #2087031
+
 * Mon Feb 14 2022 Ray Strode <rstrode@redhat.com> - 40.0.1-6
 - Update for non-deprecated subscription management API
   Resolves: #2049734
