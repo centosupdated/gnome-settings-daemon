@@ -253,9 +253,9 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
-* Wed Aug 31 2022 Tomas Popela <tpopela@redhat.com> - 3.32.0-16.el8_6.1
+* Thu Sep 08 2022 Felipe Borges <feborges@redhat.com> - 3.32.0-16.el8_7.1
 - Prevent automatic logout warning in greeter sessions
-- Resolves: #2122964
+- Resolves: #2122962
 
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.32.0-16
 - Update pt_BR translations
