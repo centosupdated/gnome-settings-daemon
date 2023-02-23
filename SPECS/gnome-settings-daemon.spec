@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        18%{?dist}
+Release:        19%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -125,6 +125,7 @@ Patch70001: 0001-power-Respect-the-nothing-power-button-action-for-VM.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=2018606
 Patch70002: 0001-power-Avoid-automatic-logout-in-GDM-greeter.patch
 Patch70003: 0002-power-Never-register-sleep-timeout-for-logout-in-GDM.patch
+Patch70004: 0001-Make-power-button-action-always-power-off-when-chass.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -256,6 +257,10 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Fri Feb 17 2023 Felipe Borges <feborges@redhat.com> - 4.32.0-19
+- Make power-button-action default to poweroff on servers
+- Resolves: #1920829
+
 * Tue Jan 24 2023 Felipe Borges <feborges@redhat.com> - 3.32.0-18
 - Prevent automatic logout warning in greeter sessions
 - Resolves: #2018606
