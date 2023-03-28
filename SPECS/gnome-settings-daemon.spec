@@ -12,7 +12,7 @@
 
 Name:           gnome-settings-daemon
 Version:        3.32.0
-Release:        16%{?dist}
+Release:        19%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -119,6 +119,13 @@ Patch50016: 0016-subman-Update-POTFILES.in.patch
 Patch50017: 0017-Update-translations.patch
 
 Patch60001: 0001-power-Only-disable-Suspend-Hibernate-actions-inside-.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2062051
+Patch70001: 0001-power-Respect-the-nothing-power-button-action-for-VM.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2018606
+Patch70002: 0001-power-Avoid-automatic-logout-in-GDM-greeter.patch
+Patch70003: 0002-power-Never-register-sleep-timeout-for-logout-in-GDM.patch
+Patch70004: 0001-Make-power-button-action-always-power-off-when-chass.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -250,9 +257,21 @@ mkdir $RPM_BUILD_ROOT%{_libdir}/gnome-settings-daemon-3.0/gtk-modules
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Fri Feb 17 2023 Felipe Borges <feborges@redhat.com> - 4.32.0-19
+- Make power-button-action default to poweroff on servers
+- Resolves: #1920829
+
+* Tue Jan 24 2023 Felipe Borges <feborges@redhat.com> - 3.32.0-18
+- Prevent automatic logout warning in greeter sessions
+- Resolves: #2018606
+
+* Wed Jan 04 2023 Felipe Borges <feborges@redhat.com> - 3.32.0-17
+- Make power-button-action respect the "nothing" action on VMs
+- Resolves: #2062051
+
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.32.0-16
 - Update pt_BR translations
-- Resolves: #1978612
+- Resolves: #2003069
 
 * Fri Aug 06 2021 Carlos Garnacho <cgarnach@redhat.com> - 3.32.0-15
 - Keep auto-logout working inside VMs
