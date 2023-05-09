@@ -11,7 +11,7 @@
 
 Name:           gnome-settings-daemon
 Version:        40.0.1
-Release:        8%{?dist}
+Release:        10%{?dist}
 Summary:        The daemon sharing settings from GNOME to GTK+/KDE applications
 
 License:        GPLv2+
@@ -70,6 +70,9 @@ Requires: libgweather%{?_isa} >= %{libgweather_version}
 Patch00001: 0001-power-Enable-power-saver-profile-when-low-on-battery.patch
 Patch00002: subscription-manager-support.patch
 Patch00003: im-module-setting-fix.patch
+Patch00004: print-notifications-clear-in-stop.patch
+Patch00005: 0001-power-Respect-the-nothing-power-button-action-for-VM.patch
+Patch00006: 0001-Make-power-button-action-always-power-off-when-chass.patch
 
 %description
 A daemon to share settings from GNOME to other applications. It also
@@ -195,6 +198,15 @@ cp %{SOURCE1} $RPM_BUILD_ROOT%{_datadir}/glib-2.0/schemas
 %{_libdir}/pkgconfig/gnome-settings-daemon.pc
 
 %changelog
+* Wed Feb 22 2023 Felipe Borges <feborges@redhat.com> - 40.0.1-10
+- Default power-button-action to poweroff on servers
+  (except when power-button-action=nothing)
+  Resolves: #1885639
+
+* Mon Feb 20 2023 Marek Kasik <mkasik@redhat.com> - 40.0.1-9
+- Clear members of GsdPrintNotificationsManager in stop()
+  Resolves: #2166842
+
 * Mon Aug 01 2022 Felipe Borges <feborges@redhat.com> - 40.0.1-8
 - Fix registration with activation key
   Resolves: #2100467
